@@ -1,4 +1,4 @@
-"""Compute and plot the E13 Pou3f2 locus from fragment, sequence and RNA inputs."""
+"""Compute and plot the E13 Ttyh1 locus from fragment, sequence and RNA inputs."""
 import gzip
 import sqlite3
 
@@ -16,10 +16,11 @@ import pandas as pd
 from seareg.plotting import DOMAIN_COLORS
 
 
-CHROM = "chr4"
-WINDOW = (22_475_000, 22_505_500)
-PEAK = (22_497_217, 22_498_484)
-GENE = "Pou3f2"
+CHROM = "chr7"
+WINDOW = (4_116_500, 4_135_500)
+PEAK = (4_123_694, 4_124_643)
+GENE = "Ttyh1"
+P2G_ANCHOR = 4_119_408
 DOMAINS = ("D11", "D1", "D6", "D7", "D9")
 INPUT_FILES = {
     "fragments": "GSM6801813_ME13_50um_fragments.tsv.gz",
@@ -33,22 +34,15 @@ INPUT_FILES = {
 }
 
 
-def fragment_tracks(fragments_path, spot_domains, depth_csv):
-    """Mean 50-bp full-fragment CP10K over all spots in each displayed domain."""
+def fragment_tracks(fragments_path, spot_domains, counts_h5ad):
+    """Mean 50-bp fragment coverage scaled by the total input peak counts per spot."""
+    import anndata as ad
     import pysam
 
     spot_domains = spot_domains.loc[spot_domains.isin(DOMAINS)]
-    if depth_csv.is_file():
-        depth = pd.read_csv(depth_csv).set_index("barcode").total_fragments.to_dict()
-    else:
-        depth = dict.fromkeys(spot_domains.index, 0)
-        with gzip.open(fragments_path, "rt") as fragments:
-            for line in fragments:
-                if line.startswith("#"):
-                    continue
-                _, _, _, spot, multiplicity, *_ = line.rstrip("\n").split("\t")
-                if spot in depth:
-                    depth[spot] += int(multiplicity)
+    counts = ad.read_h5ad(counts_h5ad)
+    depth = pd.Series(np.asarray(counts.X.sum(axis=1)).ravel(), index=counts.obs_names)
+    depth = depth.loc[spot_domains.index].to_dict()
     start, end = WINDOW
     bins = np.arange(start, end + 1, 50)
     coverage = np.zeros((len(spot_domains), len(bins) - 1))
@@ -67,23 +61,25 @@ def fragment_tracks(fragments_path, spot_domains, depth_csv):
     return tracks
 
 
-def read_pou3f2_rna(rna_path, spot_domains):
+def read_locus_rna(rna_path, spot_domains):
     """Align GEO raw counts by paired spot barcode and compute log1p."""
     with gzip.open(rna_path, "rt") as matrix:
         barcodes = next(matrix).rstrip("\n").split("\t")
-        counts = next(line.rstrip("\n").split("\t")[1:]
-                      for line in matrix if line.startswith(f"{GENE}\t"))
+        counts = next((line.rstrip("\n").split("\t")[1:]
+                       for line in matrix if line.startswith(f"{GENE}\t")), None)
+    if counts is None:
+        raise ValueError(f"{GENE} is missing from {rna_path}")
     counts = pd.Series(np.asarray(counts, dtype=np.int32),
                        index=[f"{barcode}-1" for barcode in barcodes])
     rna = spot_domains.loc[spot_domains.isin(DOMAINS)].rename("domain").to_frame()
     rna["raw_count"] = counts.loc[rna.index]
-    rna["Pou3f2_log1p_count"] = np.log1p(rna.raw_count.to_numpy(dtype=np.float32))
+    rna["log1p_count"] = np.log1p(rna.raw_count.to_numpy(dtype=np.float64))
     rna.index.name = "spot_id"
     return rna.reset_index()
 
 
-def scan_prdm1(jaspar_path, fasta_path):
-    """Calculate a PSSM from JASPAR MA0508.4 and scan both strands of Peak1."""
+def scan_meis1(jaspar_path, fasta_path):
+    """Calculate a PSSM from JASPAR MA1639.2 and scan both strands of Peak1."""
     from Bio import motifs
     from Bio.Seq import Seq
     import pysam
@@ -92,7 +88,7 @@ def scan_prdm1(jaspar_path, fasta_path):
         matrix = pd.read_sql_query(
             """SELECT MATRIX_DATA.row AS base, MATRIX_DATA.col AS position, MATRIX_DATA.val AS count
                FROM MATRIX_DATA JOIN MATRIX USING (ID)
-               WHERE BASE_ID = 'MA0508' AND VERSION = 4""", db)
+               WHERE BASE_ID = 'MA1639' AND VERSION = 2""", db)
     pfm = matrix.pivot(index="base", columns="position", values="count")
     motif = motifs.Motif(counts={base: pfm.loc[base].to_list() for base in "ACGT"})
     motif.pseudocounts = 0.8
@@ -118,11 +114,13 @@ def scan_prdm1(jaspar_path, fasta_path):
 def read_local_links(archr_path):
     links = pd.read_csv(archr_path, sep="\t")
     local = links.loc[
-        links.symbol.eq(GENE) & links.peak_chr.eq(CHROM)
+        links.symbol.eq(GENE) & links.peak_chr.str.lower().eq(CHROM)
         & links.peak_end.gt(WINDOW[0]) & links.peak_start.lt(WINDOW[1]),
         ["peak_name", "peak_start", "peak_end", "symbol", "Correlation", "FDR"],
     ].sort_values("peak_start")
     local["is_selected"] = local.peak_start.eq(PEAK[0]) & local.peak_end.eq(PEAK[1])
+    if int(local.is_selected.sum()) != 1:
+        raise ValueError(f"Expected exactly one Peak1–{GENE} link in {archr_path}")
     return local
 
 
@@ -138,7 +136,7 @@ def read_gene_model(gtf_path):
     return pd.DataFrame(rows, columns=["feature", "start", "end", "strand"]).drop_duplicates()
 
 
-def draw_prdm1_logo(ax, pfm):
+def draw_meis1_logo(ax, pfm):
     probabilities = pfm.div(pfm.sum()).clip(lower=1e-12)
     information = 2 + (probabilities * np.log2(probabilities)).sum()
     heights = probabilities.mul(information)
@@ -157,7 +155,7 @@ def draw_prdm1_logo(ax, pfm):
             bottom += height
     ax.set(xlim=(0.5, len(pfm.columns) + 0.5), ylim=(0, 2),
            xticks=range(1, len(pfm.columns) + 1), yticks=[0, 1, 2], ylabel="Bits")
-    ax.set_title("PRDM1 motif", pad=5)
+    ax.set_title("MEIS1 motif", pad=5)
     ax.tick_params(length=2, pad=2, labelsize=7)
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(False)
@@ -177,9 +175,16 @@ def plot_locus(tracks, links, pfm, hits, gene_model, rna, peak_ids):
     expression = fig.add_axes([0.81, 0.213, 0.17, 0.506])
 
     colors = mpl.colormaps["Reds"]
-    norm = Normalize(0, 3, clip=True)
-    gene_span = gene_model.loc[gene_model.feature.eq("gene")].iloc[0]
-    tss = gene_span.end if gene_span.strand == "-" else gene_span.start
+    norm = Normalize(0, 3)
+    gene_spans = gene_model.loc[gene_model.feature.eq("gene")]
+    if len(gene_spans) != 1:
+        raise ValueError(f"Expected one {GENE} gene span on {CHROM} from GENCODE vM25")
+    gene_span = gene_spans.iloc[0]
+    # The Fig. 2h arc table uses the 1-based gene boundary from the GTF.
+    tss = gene_span.end if gene_span.strand == "-" else gene_span.start + 1
+    if tss != P2G_ANCHOR:
+        raise ValueError(
+            f"Expected the GENCODE vM25 {GENE} arc anchor at {CHROM}:{P2G_ANCHOR:,}, got {tss:,}")
     for link in links.itertuples(index=False):
         midpoint = (link.peak_start + link.peak_end) / 2
         height = 0.10 + 0.73 * abs(midpoint - tss) / (WINDOW[1] - WINDOW[0])
@@ -191,7 +196,8 @@ def plot_locus(tracks, links, pfm, hits, gene_model, rna, peak_ids):
         fig.text(0.5, 0.967, f"Selected Peak2Gene link: r = {link.Correlation:.2f}, FDR = {link.FDR:.2e}",
                  ha="center")
     colorbar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=colors),
-                           cax=fig.add_axes([0.234, 0.883, 0.10, 0.019]), orientation="horizontal")
+                           cax=fig.add_axes([0.234, 0.883, 0.10, 0.019]),
+                           orientation="horizontal", extend="max")
     colorbar.set_ticks([0, 3])
     colorbar.ax.xaxis.set_ticks_position("top")
     colorbar.ax.tick_params(length=0, pad=2, labelsize=8)
@@ -199,7 +205,7 @@ def plot_locus(tracks, links, pfm, hits, gene_model, rna, peak_ids):
     colorbar.solids.set_edgecolor("face")
     fig.text(0.227, 0.894, r"$-\log_{10}$ FDR", ha="right", va="center")
 
-    local_peaks = pd.Series(peak_ids).str.extract(r"^(chr[^-]+)[-:](\d+)-(\d+)$").dropna()
+    local_peaks = pd.Series(peak_ids).str.lower().str.extract(r"^(chr[^-]+)[-:](\d+)-(\d+)$").dropna()
     local_peaks.columns = ["chrom", "start", "end"]
     local_peaks[["start", "end"]] = local_peaks[["start", "end"]].astype(int)
     for peak in local_peaks.loc[local_peaks.chrom.eq(CHROM) & local_peaks.end.gt(WINDOW[0])
@@ -208,7 +214,7 @@ def plot_locus(tracks, links, pfm, hits, gene_model, rna, peak_ids):
     peaks.axvspan(*PEAK, color=DOMAIN_COLORS["D6"], alpha=0.22, lw=0)
     peaks.set_ylim(0, 1)
     peaks.text(-0.03, 0.5, "Peak", transform=peaks.transAxes, ha="right", va="center")
-    draw_prdm1_logo(logo, pfm)
+    draw_meis1_logo(logo, pfm)
     for hit in hits.itertuples(index=False):
         midpoint = (hit.start + hit.end) / 2
         peaks.plot([midpoint, midpoint], [0.04, -0.27], color=DOMAIN_COLORS["D6"], lw=0.8, clip_on=False)
@@ -245,7 +251,7 @@ def plot_locus(tracks, links, pfm, hits, gene_model, rna, peak_ids):
 
     rng = np.random.RandomState(8)
     for index, domain in enumerate(DOMAINS):
-        values = rna.loc[rna.domain.eq(domain), "Pou3f2_log1p_count"].to_numpy()
+        values = rna.loc[rna.domain.eq(domain), "log1p_count"].to_numpy()
         y = len(DOMAINS) - index - 1
         color = DOMAIN_COLORS[domain]
         violin = expression.violinplot([values], positions=[y], widths=0.70, vert=False,
@@ -256,12 +262,11 @@ def plot_locus(tracks, links, pfm, hits, gene_model, rna, peak_ids):
         expression.scatter(positive, y + rng.normal(0, 0.045, len(positive)), s=1.1, color=color, lw=0)
         median = np.median(values)
         expression.plot([median, median], [y - 0.12, y + 0.12], color="black", lw=0.9)
-    expression.set(xlim=(-0.08, 3.15), ylim=(-0.45, 4.65), yticks=[], xticks=[0, 2],
-                   xlabel="Pou3f2 expression\nlog1p(raw RNA count)")
+    expression.set(xlim=(-0.08, max(4.4, rna.log1p_count.max() + 0.15)),
+                   ylim=(-0.45, 4.65), yticks=[], xticks=[0, 2, 4],
+                   xlabel=f"{GENE} expression\nlog1p(raw RNA count)")
     expression.spines[["top", "right", "left"]].set_visible(False)
     expression.grid(False)
-    fig.text(0.63, 0.038, f"Peak1: {CHROM}:{PEAK[0]:,}–{PEAK[1]:,}", ha="center")
-    for coordinate, target in zip(PEAK, (0.54, 0.755)):
-        fig.add_artist(ConnectionPatch((coordinate, 0), (target, 0.068), "data", "figure fraction",
-                                       axesA=coverage[-1], lw=0.65, ls="--", color="#555555"))
+    fig.text(genome_x[0] + genome_x[1] / 2, 0.043,
+             f"Shaded Peak1: {CHROM}:{PEAK[0]:,}–{PEAK[1]:,}", ha="center")
     return fig

@@ -77,7 +77,7 @@ Outputs include analysis tables, enabled domain/UMAP panels, T1's feature
 score maps, PNG/PDF/SVG figures and ``tutorial_execution.json``. See
 :doc:`workflow` for paths and stage options.
 
-Section 16 is an optional PRDM1–Peak1–Pou3f2 locus analysis. It requires the
+Section 16 is an optional MEIS1–Peak1–Ttyh1 locus analysis. It requires the
 additional fragment, RNA, reference and peak–gene files and dependencies listed
 in that section; these are not part of the bundled basic workflow. With missing
 input files, the cell reports what is needed and skips the locus calculation.

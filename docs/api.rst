@@ -668,8 +668,8 @@ Spatial feature scores
 
    scores = sr.spatial_scores(
        embeddings,
-       peak_ids=["chr4-22497217-22498484"],
-       motif_ids=["PRDM1_MA0508_4"],
+       peak_ids=["chr7-4123694-4124643"],
+       motif_ids=["MEIS1_MA1639_2"],
        standardize=False,
    )
    scores.to_csv("feature_spatial_scores.tsv", sep="\t", index=False)

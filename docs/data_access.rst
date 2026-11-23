@@ -142,10 +142,11 @@ by Git.
 Preparing evidence for T1 and T7
 ---------------------------------
 
-T1's Fig. 2h cell uses mm10 ATAC fragments from `GSM6801813 <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6801813>`_
+T1's Fig. 2h MEIS1–Peak1–Ttyh1 example uses mm10 ATAC fragments from `GSM6801813 <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6801813>`_
 and paired gene counts from `GSM6799937 <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6799937>`_.
-T1 also shows how to write the exact local link input from ``F2h_P2G_arcs``
-in ``Source_Data_Fig2.xlsx``.
+The fragment tracks use the per-spot total across all 25,475 peaks in the
+bundled input count matrix before filtering. T1 also shows how to write the
+exact local link input from ``F2h_P2G_arcs`` in ``Source_Data_Fig2.xlsx``.
 
 T7 uses P22 RNA counts from `GSM6753043 <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6753043>`_
 and `GSM6753045 <https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6753045>`_,
@@ -158,6 +159,12 @@ per barcode for the two library-size tables. See :doc:`installation` for the rea
 T7 input manifest and coordinates
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Run :doc:`T3 <tutorials/T3_Mouse_Brain_P22_Spatial_ATAC_RNA>` and
+:doc:`T4 <tutorials/T4_Mouse_Brain_P22_Spatial_CUTTag_RNA_H3K27ac>` in
+``provided`` mode with the bundled epoch-500 embeddings. The first code cell
+of :doc:`T7 <tutorials/T7_Mouse_Brain_P22_Regulatory_Network>` reads those run
+directories, the corresponding embedding directories and the evidence manifest.
+
 Place the :download:`T7 evidence manifest example <../tutorials/configs/P22_regulatory_evidence.example.json>`
 in ``data/P22_regulatory/`` and edit its paths to identify your actual files.
 Relative paths resolve from the manifest's directory. Set
@@ -166,8 +173,7 @@ Jupyter. The example's ``raw_h3`` entry points to the bundled full P22
 H3K27ac count matrix (87,043 features). Unpack it from the repository root
 with ``python tools/prepare_data.py --dataset P22_H3K27ac``.
 
-Use the saved T3 and T4 analyses obtained in ``provided`` mode. Assign
-``SEAREG_T3_RUN`` and ``SEAREG_T4_RUN`` before preparing the two coordinate
+Assign ``SEAREG_T3_RUN`` and ``SEAREG_T4_RUN`` before preparing the two coordinate
 tables. The following example combines native XY from those runs with the
 adopted domain labels in the repository, matching on spot barcode. The
 display prefixes ``A`` (ATAC) and ``H`` (H3K27ac) become ``D`` in T7, with
@@ -255,3 +261,39 @@ Use the `Enrichr GO Biological Process 2023 GMT <https://maayanlab.cloud/Enrichr
 for ``go_gmt``. For the locus, take the Mal-202 exons and CDS from GENCODE
 vM25 and the SOX6 position frequency matrix from JASPAR MA0515.1. Their
 required columns and coordinate convention are listed in T7.
+
+.. _t7-archived-inputs:
+
+T7 reference input snapshot
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The three files below identify the archived downstream inputs used to generate
+T7's saved outputs. If you have the reference input archive, extract its three
+files next to the evidence manifest or update the corresponding paths. Use the
+SHA-256 values to verify exact copies. Prepare the remaining manifest entries
+from the bundled data and external sources listed above.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 40 45
+
+   * - Manifest key
+     - Reference file
+     - SHA-256
+   * - ``p2g``
+     - ``P22_p2g_cor0.2_FDR0.1_annotated.tsv``
+     - ``b06bdf87cb66d406068b88f9114465d37cfe39733a67b7f3f7cb269251e69519``
+   * - ``motif_to_tf``
+     - ``motif_candidate_tf_gene_activity_by_domain.tsv``
+     - ``711f29645cbaa7aa813b5914f0fbfae2bc6dc41bc875c6955e68f2d089d41b4a``
+   * - ``pwm``
+     - ``freq_motif.h5``
+     - ``bcaf735075cb1f083850b5f7682e8e8b3ed65a977e67d91feaee3c739b28c032``
+
+The reference P2G export contains 36,663 rows and the motif-to-TF TSV has
+938 rows. The reference PWM matrix has 110,386 peak rows and 872 motif columns.
+
+Use the manuscript's Source Data Fig. 4 and Supplementary Data 3 to compare
+the tutorial's outputs with the paper. For example, check ``F4f_support_fraction``
+for peak overlap, ``F4i_displayed_edges`` for the displayed network and
+``Network_triplets`` for the complete set of regional triplets.

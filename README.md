@@ -19,7 +19,7 @@ The manuscript investigates regional and interface-associated chromatin features
 
 ## Tutorials
 
-T1–T6 cover input preparation, model training, spatial domain identification, spot UMAP and joint node visualization. T1–T5 model individual sections with motif information; T6 jointly models four developing mouse brain sections with shared peaks. T1 includes a PRDM1–Peak1–Pou3f2 example that calculates the locus tracks, RNA distributions and motif hit from the supplied inputs. T7 starts from saved T3/T4 runs and calculates and draws Fig. 4d–j, from spatial-domain correspondence and candidate enhancer selection through the regulatory network and SOX6–Mal locus. Both notebooks list the external input files needed to rerun the recorded example. [View the rendered T7 tutorial](https://seareg.readthedocs.io/en/latest/tutorials/T7_Mouse_Brain_P22_Regulatory_Network.html).
+T1–T6 cover input preparation, model training, spatial domain identification, spot UMAP and joint node visualization. T1–T5 model individual sections with motif information; T6 jointly models four developing mouse brain sections with shared peaks. T1 includes the MEIS1–Peak1–Ttyh1 locus from Fig. 2h, with fragment tracks, RNA distributions and a motif site scan. T7 starts from saved T3/T4 runs and calculates and draws Fig. 4d–j, from spatial-domain correspondence and candidate enhancer selection through the regulatory network and SOX6–Mal locus. See the [evidence preparation guide](https://seareg.readthedocs.io/en/latest/data_access.html#tutorial-evidence) for the additional inputs to T1 and T7. [View the rendered T7 tutorial](https://seareg.readthedocs.io/en/latest/tutorials/T7_Mouse_Brain_P22_Regulatory_Network.html).
 
 | Tutorial | Dataset | Notebook |
 | --- | --- | --- |

@@ -51,7 +51,7 @@ and extraction, and :doc:`../input_data` for the input schema.
    * - :doc:`T1: E13 mouse embryo <T1_Mouse_Embryo_E13_Spatial_ATAC_RNA>`; one section
      - ATAC + peak–motif associations + XY
      - ``data/ME13_joint_2187/``
-     - Four basic figure groups: spatial domains, spot UMAP, joint UMAP, feature spatial scores/accessibility. Optional section 16 computes the Fig. 2h PRDM1–Peak1–Pou3f2 locus with additional inputs and dependencies listed there.
+     - Four basic figure groups: spatial domains, spot UMAP, joint UMAP, feature spatial scores/accessibility. Optional section 16 computes the Fig. 2h MEIS1–Peak1–Ttyh1 locus with the additional inputs and dependencies listed there.
    * - :doc:`T2: E13 mouse embryo <T2_Mouse_Embryo_E13_Spatial_ATAC>`; one section
      - ATAC + peak–motif associations + XY
      - ``data/ME13_ATAC_2275/``

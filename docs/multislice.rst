@@ -22,20 +22,36 @@ Set ``REOPEN_ANALYSIS_PATH`` to another saved analysis directory to inspect it.
 Developmental peak associations
 -------------------------------
 
-For Fig. 6d, initial screening compared each peak's cosine to each target
-center with its strongest eligible background-center cosine across all four
-stages. Peak selection also used measured accessibility and block-bootstrap
-support. To assign the selected peaks to paths, the strongest eligible
-background was computed within each stage. A target state required a positive
-cosine margin over that background and detection in at least 5% of its spots.
+T6 produces the spatial domains and joint UMAP shown in Fig. 6a and c.
+The downstream trajectory analysis in Fig. 6d used the 7,090 spots with paired
+ATAC and RNA measurements from the 7,118-spot model.
+
+1. Pool L2-normalized spot embeddings across stages within each of the 16
+   domains and L2-normalize each mean. For each peak, require the larger cosine
+   to the pooled D6 and D7 centroids to exceed the largest cosine to any of the
+   other 14 pooled centroids.
+2. Within each stage, eligible background domains exclude D6 and D7 and have
+   at least 10 spots spanning at least three occupied 3 × 3 array-coordinate
+   blocks. Form each stage–domain centroid by L2-normalizing the mean of its
+   L2-normalized spot embeddings.
+   A peak is supported in a target group if its cosine to that group's centroid
+   exceeds the largest cosine to an eligible background centroid in the same
+   stage, its mean spot-level ``log1p(CP10K)`` is at least 0.035 and strictly
+   higher than the mean across all eligible background spots in that stage,
+   and it is detected in at least three target spots.
+3. Keep peaks supported in at least one of the seven pallial target groups.
+   Encode E11.0 as P (D7 supported) or N. At E13.5, E15.5 and E18.5,
+   encode V (D7 only), M (D6 only), B (both) or N (neither). The final
+   analysis assigned 9,896 peaks to 83 four-stage trajectories.
 
 For Fig. 6e, **Mean PSS** is the equal-weight mean of the spot–peak cosines
 over a route's fixed peaks. For measured ATAC, scale each peak's count at each
 spot to counts per 10,000 using the total over all 120,380 peaks. Apply
 :math:`\operatorname{log1p}(x)=\ln(1+x)` to each peak's normalized count, then
-average over the same route peaks, including zeros. Source Data Fig. 6 and
-Supplementary Data 5 provide the plotted values and route membership in the
-manuscript data package.
+average over the same route peaks, including zeros. In the manuscript data
+package, see ``Fig6d_routes`` and ``Fig6e_spatial_values`` in Source Data Fig. 6
+for the plotted results, and ``Peak_membership`` and ``Stage_domain_groups`` in
+Supplementary Data 5 for per-peak support and background eligibility.
 
 Inputs and coordinates
 -----------------------
