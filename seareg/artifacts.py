@@ -25,7 +25,7 @@ _STAGE_MODULES={
     'analysis':('analysis.py','domains.py','embedding.py','_analysis_io.py',
                 '_runtime.py','data.py','artifacts.py','utils.py'),
     'render':('plotting.py','_label_layout.py','_analysis_io.py','artifacts.py','utils.py'),
-    'legacy':('scanners/legacy.py','scanners/scan_for_kmers_motifs_new_2024.R',
+    'legacy':('scanners/legacy.py','scanners/scan_for_kmers_motifs',
               'scanners/legacy_motif_recipe.json','data.py','artifacts.py','utils.py'),
 }
 

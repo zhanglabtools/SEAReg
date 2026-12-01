@@ -60,7 +60,8 @@ include = ["seareg", "seareg.*"]
 
 [tool.setuptools.package-data]
 seareg = [
-  "scanners/*.R",
+  "scanners/scan_for_kmers_motifs",
+  "scanners/SIMBA_LICENSE",
   "scanners/*.json",
   "THIRD_PARTY_NOTICES.md",
   "_compiler/cuda11/ptxas",

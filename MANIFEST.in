@@ -1,6 +1,8 @@
 include LICENSE README.md CHANGELOG.md CITATION.cff pyproject.toml setup.cfg requirements.txt
 include environment.yml environment-motif.yml
-recursive-include seareg *.py *.R *.json
+recursive-include seareg *.py *.json
+include seareg/scanners/scan_for_kmers_motifs
+include seareg/scanners/SIMBA_LICENSE
 include seareg/_compiler/cuda11/ptxas
 include seareg/_compiler/cuda11/LICENSE
 include seareg/_compiler/cuda11/provenance.json

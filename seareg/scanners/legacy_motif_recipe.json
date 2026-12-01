@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "protocol": "copy1_legacy_motif_graph_v1",
-  "script": "scan_for_kmers_motifs_new_2024.R",
+  "script": "scan_for_kmers_motifs",
   "matrix_semantics": "pruned_training_motif_graph",
   "motif_database": "JASPAR2024",
   "background": "motifmatchr_subject_background_from_final_peak_sequences",

@@ -1,5 +1,11 @@
 #!/usr/bin/env Rscript
 
+# Adapted from SIMBA's R scanner by Huidong Chen (Pinello Lab).
+# Upstream script: https://github.com/pinellolab/simba/blob/7b25fd089873aba9580f9923f2e412d375de9a46/R_scripts/scan_for_kmers_motifs.R
+# SIMBA portions: Copyright (c) 2021, Huidong Chen, Pinello Lab.
+# See SIMBA_LICENSE for the BSD 3-Clause terms.
+# SEAREG uses JASPAR 2024 and adds score weighting and edge filtering.
+
 # ===================== Motif annotation with JASPAR2024 =====================
 # Inputs:  BED (peaks), reference genome FASTA (for bedtools getfasta)
 # Outputs: freq_kmer.h5 (optional), freq_motif.h5

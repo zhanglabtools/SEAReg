@@ -101,8 +101,9 @@ jobs:
           assert config.correction_mode == 'adaptive_depth_gate'
           assert config.updates_per_epoch == 10
           package = importlib.resources.files("seareg")
-          for name in ("scanners/scan_for_kmers_motifs_new_2024.R",
+          for name in ("scanners/scan_for_kmers_motifs",
                        "scanners/legacy_motif_recipe.json",
+                       "scanners/SIMBA_LICENSE",
                        "_compiler/cuda11/ptxas", "_compiler/cuda11/LICENSE",
                        "THIRD_PARTY_NOTICES.md"):
               assert package.joinpath(name).is_file(), name
