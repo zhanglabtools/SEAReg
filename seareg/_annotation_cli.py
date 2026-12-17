@@ -75,7 +75,7 @@ def main(argv=None):
         print(json.dumps(response, indent=2))
         return 0
     except Exception as exc:
-        print(f"SEAREG annotation: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"SEAReg annotation: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
 
 

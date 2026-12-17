@@ -84,7 +84,7 @@ def run_worker(action, request, output, execution):
     (work / "exit.json").write_text(json.dumps({"returncode": returncode}) + "\n")
     if returncode:
         tail = (work / "stderr.log").read_text()[-3000:]
-        raise RuntimeError(f"SEAREG {action} worker failed ({returncode}); logs: {work}\n{tail}")
+        raise RuntimeError(f"SEAReg {action} worker failed ({returncode}); logs: {work}\n{tail}")
     return work
 
 

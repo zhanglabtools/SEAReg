@@ -26,7 +26,7 @@ jobs:
       - name: Save wheel and source distribution
         uses: actions/upload-artifact@v7
         with:
-          name: SEAREG-package
+          name: SEAReg-package
           path: dist/
           if-no-files-found: error
           retention-days: 30
@@ -56,7 +56,7 @@ jobs:
           cache-dependency-path: pyproject.toml
       - uses: actions/download-artifact@v7
         with:
-          name: SEAREG-package
+          name: SEAReg-package
           path: ${{ runner.temp }}/seareg-distributions
       - name: Install selected distribution
         shell: bash

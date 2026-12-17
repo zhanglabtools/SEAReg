@@ -88,7 +88,7 @@ def _handoff(path, request, state):
     checkpoint = state.get('latest_checkpoint')
     text = (
         '# TRAINING_HANDOFF\n\n'
-        f"Purpose: SEAREG {request.get('trainer', 'single')} training, {request['name']}\n\n"
+        f"Purpose: SEAReg {request.get('trainer', 'single')} training, {request['name']}\n\n"
         f"State: {state['state']}\nRunning: {state['state'] in ('starting', 'running')}\n"
         f"Output root: {state.get('output', request['output'])}\n"
         f"Job directory: {path}\nTraining inputs: {request['training_inputs']}\n"
@@ -349,14 +349,14 @@ def _worker(request_file):
     try:
         if request.get('trainer', 'single') == 'multislice':
             from .multislice.config import MultiSliceConfig as TrainConfig
-            from .multislice.train import train_multislice as train_SEAREG
+            from .multislice.train import train_multislice as train_SEAReg
         elif request.get('trainer', 'single') == 'single':
             from .config import TrainConfig
-            from .train import train_SEAREG
+            from .train import train_SEAReg
         else:
             raise ValueError('unknown trainer')
         from .config import from_dict
-        train_SEAREG(request['training_inputs'], from_dict(TrainConfig, request['config']),
+        train_SEAReg(request['training_inputs'], from_dict(TrainConfig, request['config']),
                      request['output'], execution=request['execution'],
                      resume_from=request.get('resume_from'))
         run, checkpoint = _verify_completed(request)

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: >-
-  Please cite this software repository when using SEAREG.
+  Please cite this software repository when using SEAReg.
 type: software
-title: SEAREG
+title: SEAReg
 version: 1.0.0
 date-released: 2026-10-29
 abstract: >-
@@ -10,9 +10,9 @@ abstract: >-
   chromatin regulation through shared spot and peak representations, with
   transcription factor motif nodes in sequence-informed analyses.
 authors:
-  - name: SEAREG contributors
-repository-code: https://github.com/zhanglabtools/SEAREG
-url: https://github.com/zhanglabtools/SEAREG
+  - name: SEAReg contributors
+repository-code: https://github.com/zhanglabtools/SEAReg
+url: https://github.com/zhanglabtools/SEAReg
 keywords:
   - spatial epigenomics
   - chromatin accessibility

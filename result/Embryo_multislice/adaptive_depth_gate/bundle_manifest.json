@@ -122,16 +122,16 @@
       "bytes": 1187363
     },
     "figures/spatial_domains.pdf": {
-      "sha256": "ff58f1e28770bd02abbc0db1e8462b5cbec242088a29903d11149fb9577416e1",
-      "bytes": 133494
+      "sha256": "22e76ee72affdd7b5eab2acae95b5445c3d33b43b1be9b39a2bf80f769b92bed",
+      "bytes": 133766
     },
     "figures/spatial_domains.png": {
-      "sha256": "99c16af05d69dd00611993a1062a3aeda283f9112789ed41a6395fca9c425a99",
-      "bytes": 121142
+      "sha256": "749b1c7ac9649ffc8c1e233aa214e59e6cdb8dfddefaf191b64489acefc8b86e",
+      "bytes": 179977
     },
     "figures/spatial_domains.svg": {
-      "sha256": "888c7899a6309c9476f7756df7c0f801c7ef662894b52cacaac0702c5d560f46",
-      "bytes": 1187011
+      "sha256": "5cf5d747214d8e8643a28054e9d6dfb1a0c8d3d1779712ed9ea2712b70eadc62",
+      "bytes": 1186575
     },
     "figures/spot_umap_panels.pdf": {
       "sha256": "e519466d750cfc4ce7ea0ab455c3d29f5853b5bb622764908d60f759cbe7399c",
@@ -146,8 +146,8 @@
       "bytes": 1966263
     },
     "README.md": {
-      "sha256": "d2b404e4d3f18fd2986e2d553fb4f7596e345df2c61773c05ba6f80abb184515",
-      "bytes": 2980
+      "sha256": "dc6ec9b37930271117ebe278c1eca7d412845157362ec20c069ae14072c1347d",
+      "bytes": 3167
     },
     "spatial_coverage.json": {
       "sha256": "ca43a62171dc77b70018f858b398eda91c686def53f41d2a0341da392910bf5b",
@@ -316,30 +316,36 @@
     },
     "figures/spatial_domains.png": {
       "source": "source://train_20261031T114218Z_f0f0e6ee/result/Embryo_multislice/runs/train_20261031T114218Z_f0f0e6ee/figures/spatial_domains.png",
-      "sha256": "7531c1ea918c8cb9c3e240cf7408d3e637ee71b6f06004f5d213582e02955d0a",
+      "sha256": "749b1c7ac9649ffc8c1e233aa214e59e6cdb8dfddefaf191b64489acefc8b86e",
       "rendered_from": [
         "analysis/spot_metadata.tsv",
-        "display_palette.json",
-        "analysis/spatial_domains_K16.tsv"
-      ]
+        "analysis/spatial_domains_K16.tsv",
+        "display_palette.json"
+      ],
+      "original_sha256": "7531c1ea918c8cb9c3e240cf7408d3e637ee71b6f06004f5d213582e02955d0a",
+      "render_note": "Re-rendered with the SEAReg display name from the same saved domain labels and coordinates."
     },
     "figures/spatial_domains.pdf": {
       "source": "source://train_20261031T114218Z_f0f0e6ee/result/Embryo_multislice/runs/train_20261031T114218Z_f0f0e6ee/figures/spatial_domains.pdf",
-      "sha256": "647a412acafc290b801118cbd1e5be01b8e22a7e28e67d4a883dda12af5fe795",
+      "sha256": "22e76ee72affdd7b5eab2acae95b5445c3d33b43b1be9b39a2bf80f769b92bed",
       "rendered_from": [
         "analysis/spot_metadata.tsv",
-        "display_palette.json",
-        "analysis/spatial_domains_K16.tsv"
-      ]
+        "analysis/spatial_domains_K16.tsv",
+        "display_palette.json"
+      ],
+      "original_sha256": "647a412acafc290b801118cbd1e5be01b8e22a7e28e67d4a883dda12af5fe795",
+      "render_note": "Re-rendered with the SEAReg display name from the same saved domain labels and coordinates."
     },
     "figures/spatial_domains.svg": {
       "source": "source://train_20261031T114218Z_f0f0e6ee/result/Embryo_multislice/runs/train_20261031T114218Z_f0f0e6ee/figures/spatial_domains.svg",
-      "sha256": "c6e1822bad18e1f0199eed69a4e924a625b187d3b2f32019b85c6bb4c182df9c",
+      "sha256": "5cf5d747214d8e8643a28054e9d6dfb1a0c8d3d1779712ed9ea2712b70eadc62",
       "rendered_from": [
         "analysis/spot_metadata.tsv",
-        "display_palette.json",
-        "analysis/spatial_domains_K16.tsv"
-      ]
+        "analysis/spatial_domains_K16.tsv",
+        "display_palette.json"
+      ],
+      "original_sha256": "c6e1822bad18e1f0199eed69a4e924a625b187d3b2f32019b85c6bb4c182df9c",
+      "render_note": "Re-rendered with the SEAReg display name from the same saved domain labels and coordinates."
     },
     "figures/spot_umap_panels.png": {
       "source": "source://train_20261031T114218Z_f0f0e6ee/result/Embryo_multislice/runs/train_20261031T114218Z_f0f0e6ee/figures/spot_umap_panels.png",

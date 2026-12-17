@@ -124,5 +124,5 @@ FIMO resource/selection options belong in JSON or the explicit Python APIs;
 the separate ``seareg-annotate`` command is documented there.
 
 The CLI prints JSON to stdout. A skipped motif stage reports ``state=skipped``;
-completed stages report their path. Workflow errors print ``SEAREG: ...`` to
+completed stages report their path. Workflow errors print ``SEAReg: ...`` to
 stderr and return exit code 1; argparse usage errors return 2.

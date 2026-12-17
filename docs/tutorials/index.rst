@@ -96,10 +96,10 @@ durable jobs and recovery.
      - Prerequisites
    * - ``train`` (T1–T6 default)
      - Prepares a network, trains a model, then analyzes its final exports
-     - Installed SEAREG tutorial environment, tmux, matching counts and configured CPU or CUDA device; T1–T5 use the supplied motif matrix unless motifs are disabled
+     - Installed SEAReg tutorial environment, tmux, matching counts and configured CPU or CUDA device; T1–T5 use the supplied motif matrix unless motifs are disabled
    * - ``provided`` (T1–T6 optional)
      - Reads ``EMBEDDING_DIR`` and computes domains/UMAPs from those embeddings
-     - Installed SEAREG analysis/notebook environment, matching counts and valid propagated exports with ``export.json``; no motif matrix, R, GPU, tmux or complete checkpoint required
+     - Installed SEAReg analysis/notebook environment, matching counts and valid propagated exports with ``export.json``; no motif matrix, R, GPU, tmux or complete checkpoint required
 
 Generating new motif annotations additionally requires the
 :doc:`R scanner and reference resources <../motif_annotation>`.

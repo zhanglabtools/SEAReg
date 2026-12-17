@@ -20,7 +20,7 @@ Input and output paths may be outside the repository. ``FILTERING_OPTIONS``,
 ``NETWORK_OPTIONS``, ``TRAINING_OPTIONS``, ``ANALYSIS_OPTIONS`` and
 ``EXECUTION_OPTIONS`` expose the stage parameters. ``MOTIF_OPTIONS`` controls
 reading, scanning or disabling motif associations. See the
-`tutorial configuration guide <https://github.com/zhanglabtools/SEAREG/blob/main/tutorials/README.md#configure-the-inputs-and-parameters>`_.
+`tutorial configuration guide <https://github.com/zhanglabtools/SEAReg/blob/main/tutorials/README.md#configure-the-inputs-and-parameters>`_.
 
 An existing input file is used directly. Only a missing path that identifies
 an included compressed file triggers checked archive extraction. Missing
@@ -167,7 +167,7 @@ those plots use the available node types without domain labels. Disabling
 all three skips domain and UMAP outputs. T1's feature-score cell and T6's
 reference-map cell are separate analyses/displays.
 T1–T5 spatial plots retain native increasing-y coordinates. T6 uses reference
-section orientations and circular markers; its display transforms affect copies,
+section orientations and square markers on the native array grid; its display transforms affect copies,
 while saved spatial coordinates and numerical results remain native.
 
 Named node exports also support further feature-based analyses. See

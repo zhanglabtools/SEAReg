@@ -5,7 +5,7 @@ This page documents the JASPAR2024/motifmatchr training-graph scanner. For
 FIMO site annotation, explicit graph selection and method interpretation, see
 :doc:`unified_framework`.
 
-SEAREG's JASPAR2024/motifmatchr scanner adapts the
+SEAReg's JASPAR2024/motifmatchr scanner adapts the
 `SIMBA R scanner <https://github.com/pinellolab/simba/blob/7b25fd089873aba9580f9923f2e412d375de9a46/R_scripts/scan_for_kmers_motifs.R>`_.
 It is packaged as ``seareg/scanners/scan_for_kmers_motifs`` and is available through
 ``seareg.scan_peak_motifs_legacy`` and the ``seareg-annotate`` command. An

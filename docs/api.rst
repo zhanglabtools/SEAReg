@@ -569,13 +569,13 @@ Training and embeddings
    completion or ``resume(checkpoint=...)`` for explicit compatible recovery.
    This loader does not fit domains or UMAP.
 
-.. py:class:: seareg.SEAREG(n_spots, n_peaks, n_dna, dim, n_layers=2)
+.. py:class:: seareg.SEAReg(n_spots, n_peaks, n_dna, dim, n_layers=2)
 
-   Alias for ``seareg.model.LightGCN``, the two-layer SEAREG model. Accessing
+   Alias for ``seareg.model.LightGCN``, the two-layer SEAReg model. Accessing
    this class imports Torch. Constructing it initializes model parameters;
-   use ``train_SEAREG`` or ``Workflow.train`` for the complete training stage.
+   use ``train_SEAReg`` or ``Workflow.train`` for the complete training stage.
 
-.. py:function:: seareg.train_SEAREG(network, config, output, *, execution=None, resume_from=None)
+.. py:function:: seareg.train_SEAReg(network, config, output, *, execution=None, resume_from=None)
 
    Train from ``TrainingInputs``, a ``ModelNetwork`` or compatible prepared
    input using a ``TrainConfig``. Legacy inputs normalize once into the same
@@ -588,7 +588,7 @@ Training and embeddings
    fixed input identity, executable source structure and numerical runtime.
    Use a new run output directory. See :doc:`architecture` for checkpoint
    compatibility. Also available as
-   ``seareg.train.train_SEAREG``; the model and optimization implementations
+   ``seareg.train.train_SEAReg``; the model and optimization implementations
    reside in ``model.py`` and ``train.py``, respectively.
 
 Results and saved embeddings
@@ -755,13 +755,13 @@ explicit export operation. T1 and :doc:`T6
    ``point_size`` is the scatter area in square points. Domain annotations
    are optional; the default plot uses a legend.
 
-.. py:function:: seareg.plotting.spot_umap(table, labels=None, title="SEAREG (spots)", ax=None, point_size=2, *, palette=None)
+.. py:function:: seareg.plotting.spot_umap(table, labels=None, title="SEAReg (spots)", ax=None, point_size=2, *, palette=None)
 
    Draw the saved spot UMAP table, optionally colored by domain labels. With
    no supplied axes, use a 75 by 48.35 mm canvas, point area 2 points squared,
    opacity 1, and a two-column domain legend inside the canvas.
 
-.. py:function:: seareg.plotting.joint_umap(table, labels=None, title="SEAREG (spots + peaks + motifs)", ax=None, point_size=5.2, *, peak_size=2.4, motif_size=4.2, annotations=None, text_expand=(1.05, 1.2), text_max_leader_mm=6, palette=None)
+.. py:function:: seareg.plotting.joint_umap(table, labels=None, title="SEAReg (spots + peaks + motifs)", ax=None, point_size=5.2, *, peak_size=2.4, motif_size=4.2, annotations=None, text_expand=(1.05, 1.2), text_max_leader_mm=6, palette=None)
 
    Draw every saved joint UMAP node on a 75 by 113.2 mm canvas when no axes are
    supplied. Peaks use ``#CFCFCF`` triangles with area 2.4 points squared and

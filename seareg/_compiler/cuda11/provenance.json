@@ -11,7 +11,7 @@
     "bytes": 61498,
     "sha256": "b9ee12782ca117b887588d99ae1b8c24deb59105e05417fe28ffbd7a55896dd1",
     "url": "https://docs.nvidia.com/cuda/archive/11.8.0/eula/index.html",
-    "relationship_to_project_license": "Separate NVIDIA terms; not licensed under the SEAREG MIT license."
+    "relationship_to_project_license": "Separate NVIDIA terms; not licensed under the SEAReg MIT license."
   },
   "binary": {
     "file": "ptxas",

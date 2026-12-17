@@ -22,9 +22,15 @@ Set ``REOPEN_ANALYSIS_PATH`` to another saved analysis directory to inspect it.
 Developmental peak associations
 -------------------------------
 
-T6 produces the spatial domains and joint UMAP shown in Fig. 6a and c.
-The downstream trajectory analysis in Fig. 6d used the 7,090 spots with paired
-ATAC and RNA measurements from the 7,118-spot model.
+T6 produces the spatial domains and joint UMAP in Fig. 6a,c. All 7,118 spots
+had paired ATAC and RNA measurements and entered the trajectory and locus
+analyses. The benchmark in Fig. 6b uses the 7,037 spots with anatomical
+annotations. The 81 spots without a reference label remain in the model.
+
+The manuscript used 818 spots in seven pallial target groups for Fig. 6d.
+The E11.0 primordium (P) contained 71 spots. At E13.5, E15.5 and E18.5,
+the ventricular zone (V) contained 80, 95 and 155 spots, and the mantle
+zone (M) contained 55, 116 and 246 spots, respectively.
 
 1. Pool L2-normalized spot embeddings across stages within each of the 16
    domains and L2-normalize each mean. For each peak, require the larger cosine
@@ -42,7 +48,8 @@ ATAC and RNA measurements from the 7,118-spot model.
 3. Keep peaks supported in at least one of the seven pallial target groups.
    Encode E11.0 as P (D7 supported) or N. At E13.5, E15.5 and E18.5,
    encode V (D7 only), M (D6 only), B (both) or N (neither). The final
-   analysis assigned 9,896 peaks to 83 four-stage trajectories.
+   analysis assigned 10,163 peaks to 85 four-stage trajectories. The 44
+   trajectories with at least 10 peaks cover 10,034 peaks (98.7%).
 
 For Fig. 6e, **Mean PSS** is the equal-weight mean of the spot–peak cosines
 over a route's fixed peaks. For measured ATAC, scale each peak's count at each
@@ -52,6 +59,36 @@ average over the same route peaks, including zeros. In the manuscript data
 package, see ``Fig6d_routes`` and ``Fig6e_spatial_values`` in Source Data Fig. 6
 for the plotted results, and ``Peak_membership`` and ``Stage_domain_groups`` in
 Supplementary Data 5 for per-peak support and background eligibility.
+
+Downstream evidence for Fig. 6f,g
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following results are reported in the manuscript and its source tables.
+T6 ends with embeddings, spatial domains and visualizations. The notebook
+does not run the downstream peak–gene or enrichment tests.
+
+Across 174 forebrain patches, 1,618 of 33,285 peak–gene pairs met the
+partial-correlation and FDR criteria, linking 1,441 peaks to 877 genes.
+GO analysis used 6,464 biological-process terms per focal trajectory,
+with a joint Benjamini–Hochberg correction across 19,392 tests.
+The sequence analysis scanned all 10,163 peaks with 879 JASPAR 2024
+vertebrate motifs. Each focal trajectory was compared with the other
+two using a one-sided Rao score test adjusted for GC fraction, log peak
+width and promoter proximity. Motif and family tests were corrected
+separately across trajectories.
+
+* AR01 (632 peaks, P → V → V → V) includes neural precursor cell
+  proliferation and enrichment of homeodomain families.
+* AR72 (555 peaks, N → N → V → V) includes telencephalon development
+  and enrichment of nuclear factor 1 (NFI) motifs.
+* AR81 (832 peaks, N → N → M → M) includes glutamatergic synaptic
+  transmission (GO:0035249) and enrichment of MEF2 motifs.
+
+See ``Fig6f_display`` and ``Fig6g_pooled_RNA`` in Source Data Fig. 6.
+Supplementary Data 5 contains ``GO_P2G_all_tests``, ``Motif_all_tests``,
+``S10b_GO_contributors`` and ``S10_motif_display`` for Fig. 6f and
+Supplementary Fig. 10b,c. The representative loci in Fig. 6g are
+Pax6 (AR01), Zbtb20 (AR72) and Ccbe1 (AR81).
 
 Inputs and coordinates
 -----------------------
@@ -90,7 +127,7 @@ these neighbors with kNN automatically.
 feed these transformed copies back into training. For new data, clear
 ``spatial_transforms`` and ``slice_titles`` to ``{}``, and set
 ``spatial_bounds=None`` unless you have selected a suitable display frame.
-The T6 reference and SEAREG spatial maps use square spots that fill one cell
+The T6 reference and SEAReg spatial maps use square spots that fill one cell
 of the native array grid, as in Fig. 6a. The profile sets
 ``spatial_marker="s"`` and ``spatial_point_size="grid"``. For other
 coordinate systems, set a numeric ``spatial_point_size`` in points squared.

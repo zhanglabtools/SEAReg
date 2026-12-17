@@ -292,8 +292,8 @@ class Workflow:
             from .sampling import prepare_training
             return prepare_training(values['network'],c['training'],destination)
         if stage=='training':
-            from .train import train_SEAREG
-            return train_SEAREG(values['training_inputs'],c['training'],destination,execution=c['execution'],
+            from .train import train_SEAReg
+            return train_SEAReg(values['training_inputs'],c['training'],destination,execution=c['execution'],
                                 resume_from=overrides.get('resume_from'))
         if stage=='analysis':
             from ._runtime import run_worker

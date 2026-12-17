@@ -1,8 +1,14 @@
 # Changes
 
+## Documentation and examples
+
+- Use SEAReg as the distribution and display name. The Python import remains `seareg`. Earlier model and training aliases still work.
+- Align T1 with the RFX2 example in Fig. 2f and T6 with the 7,118-spot developmental analysis.
+- T7 covers the P22 ATAC and H3K27ac analysis in Fig. 4d–j.
+
 ## 1.0.0 — 2026-10-29
 
-- First public release of SEAREG, with six tutorials, an English documentation website, installation and data guides, and Python API/CLI references.
+- First public release of SEAReg, with six tutorials, an English documentation website, installation and data guides, and Python API/CLI references.
 - Provide single-section spot–peak–motif graph learning and motif-free `adaptive_depth_gate` joint-section learning to reduce the influence of spots with locally anomalous sequencing depth, with risk-modulated boundary protection, donor coherence and a per-section 3% reference displacement budget.
 - Expose staged count filtering, motif annotation, saved networks, training inputs, durable tmux training jobs, native analysis and result reopening. Retain model, Adam, random states, sampler order and multislice gate caches for full-state recovery.
 - Save rolling recovery state every 10 epochs; save full checkpoints and node embeddings from epoch 300 every 100 epochs and at completion. A 500-epoch tutorial exports results at 300, 400 and 500. Multislice gate caches refresh every 50 epochs independently of result saving.

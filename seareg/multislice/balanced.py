@@ -1,4 +1,4 @@
-"""Balanced slice scheduling over the native SEAREG scoring operators.
+"""Balanced slice scheduling over the native SEAReg scoring operators.
 
 The caller owns sampler refresh, model initialization, checkpoints and exports.
 This module never runs analysis or invokes the historical model implementation.

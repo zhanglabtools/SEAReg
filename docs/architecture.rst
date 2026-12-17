@@ -1,7 +1,7 @@
 Package architecture
 ====================
 
-SEAREG |release| keeps its implementation and public entry points in one
+SEAReg |release| keeps its implementation and public entry points in one
 top-level ``seareg/`` package. Model equations, optimization, data preparation,
 and analysis have explicit module responsibilities. ``Workflow`` coordinates
 these components, and the same stages are available as individual functions.
@@ -18,12 +18,12 @@ Module responsibilities
    * - Module
      - Responsibility
    * - ``model.py``
-     - The actual LightGCN propagation and loss definitions. ``SEAREG`` is an
+     - The actual LightGCN propagation and loss definitions. ``SEAReg`` is an
        alias for ``LightGCN``.
    * - ``train.py``
      - Training setup and the optimization loop. ``checkpoint.py``,
        ``exports.py`` own checkpoint recovery and node exports.
-       The public ``train_SEAREG``
+       The public ``train_SEAReg``
        function launches training in an isolated worker.
    * - ``multislice/``
      - The adaptive_depth_gate joint-section trainer. Internal original gate and
@@ -94,7 +94,7 @@ Use the package root in application code:
    report = flow.check()
 
 For individual stages, use ``sr.filter_counts``, ``sr.build_network``,
-``sr.prepare_training`` and ``sr.train_SEAREG``. Motif preparation uses
+``sr.prepare_training`` and ``sr.train_SEAReg``. Motif preparation uses
 ``sr.prepare_sequences``, ``sr.annotate_motifs`` and ``sr.select_motif_edges``
 for an explicit FIMO workflow, or ``sr.import_motif_edges`` for an existing
 named matrix. See :doc:`continuous_pipeline` for stage inputs and examples.
@@ -111,13 +111,13 @@ for individual analyses.
 The :doc:`api` describes arguments and result types, and :doc:`workflow`
 shows the complete tutorial sequence.
 
-``sr.train_SEAREG`` accepts the fixed ``TrainingInputs`` returned by
+``sr.train_SEAReg`` accepts the fixed ``TrainingInputs`` returned by
 ``sr.prepare_training`` and returns a completed ``TrainingRun``. The tutorials
 use ``sr.start_training_job`` for detached tmux training and
 ``sr.load_training_job`` to reconnect. ``Workflow`` is also available from
 ``seareg.pipeline``.
 
-Root exports are resolved lazily. ``sr.SEAREG`` loads the model and Torch;
+Root exports are resolved lazily. ``sr.SEAReg`` loads the model and Torch;
 training and analysis load the runtime needed for their stages. See
 :doc:`workflow` for the tutorial execution sequence, current-run step-9 embeddings
 and analysis/display settings.
@@ -138,9 +138,9 @@ accepts that artifact and a ``PreprocessConfig`` through the compatibility
 adapter, which uses the current filtering and network implementations. For new
 code with explicit stages, use ``filter_counts`` and ``build_network`` above.
 
-``train_SEAREG(network, config, output, *, execution=None, resume_from=None)``
+``train_SEAReg(network, config, output, *, execution=None, resume_from=None)``
 accepts ``TrainingInputs`` or a prepared network. Import it through
-``seareg.train_SEAREG`` or ``seareg.train.train_SEAREG``. The completed-run
+``seareg.train_SEAReg`` or ``seareg.train.train_SEAReg``. The completed-run
 loader is available as ``seareg.load_run`` or ``seareg.data.load_run``.
 
 Existing results and new runs

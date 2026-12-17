@@ -24,7 +24,7 @@ It reports the spot–peak cosine as PSS and the spot–motif cosine as MSS and
 displays both with square spots on a shared viridis cosine scale. A third panel
 shows the same peak's observed accessibility as discrete gray 0 / red 1 blocks.
 It exports `feature_spatial_scores.tsv`, `peak_accessibility.tsv` (raw counts
-and detection values), and editable PNG/PDF/SVG figures. Set
+and detection values), and PNG plus editable PDF/SVG figures. Set
 `SCORE_PEAK` and `SCORE_MOTIF` to native embedding IDs to choose your features.
 The default IDs are `chr7-4123694-4124643` and `MEIS1_MA1639_2` when present;
 otherwise it reports the first available feature. Counts-only runs show the

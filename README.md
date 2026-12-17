@@ -15,7 +15,7 @@ The shared representations support four analyses:
 - **Spatial TF activity inference:** estimate putative spatial TF activity from spot–motif associations.
 - **Spatial gene regulatory inference:** combine learned profiles, sequence matches and downstream peak–gene evidence to prioritize candidate TF–element–target relationships.
 
-The manuscript investigates regional and interface-associated chromatin features in the mouse embryo, ATAC/H3K27ac programs in the P22 brain, and B-cell-state and receptor-associated programs in human tonsil. The two P22 assays are modeled independently before regional comparison. The developmental study uses a motif-free joint spot–peak representation across developing mouse brain stages. See [method and score interpretation](docs/unified_framework.rst).
+The manuscript investigates regional and interface-associated chromatin features in the mouse embryo, ATAC/H3K27ac programs in the P22 brain, and B-cell-state and receptor-associated programs in human tonsil. The P22 analysis compares independently modeled ATAC and H3K27ac sections. The manuscript also examines H3K4me3 and H3K27me3 in two additional sections (Supplementary Fig. 6). The developmental study uses a motif-free joint spot–peak representation across developing mouse brain stages. See [method and score interpretation](docs/unified_framework.rst).
 
 ## Tutorials
 
@@ -42,8 +42,8 @@ The model inputs are chromatin counts, spatial coordinates and optional motif an
 Use a complete GitHub checkout or **Download ZIP** for the notebooks, compressed example inputs and provided embeddings. Install the pinned Python 3.10.22 environment on Linux; the default uses PyTorch 2.2.0 with CUDA 12.1. The [installation guide](docs/installation.rst) also covers CPU execution and package-only installation.
 
 ```bash
-git clone https://github.com/zhanglabtools/SEAREG.git
-cd SEAREG
+git clone https://github.com/zhanglabtools/SEAReg.git
+cd SEAReg
 conda env create -f environment.yml
 conda activate seareg
 python -m pip install "torch==2.2.0+cu121" --index-url https://download.pytorch.org/whl/cu121

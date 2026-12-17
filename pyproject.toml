@@ -3,7 +3,7 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "seareg"
+name = "SEAReg"
 version = "1.0.0"
 description = "Multi-relational graph representation learning for spatial epigenomics"
 readme = "README.md"
@@ -42,10 +42,10 @@ analysis = [
 notebooks = ["jupyterlab>=4", "ipykernel>=6", "ipywidgets>=8,<9"]
 
 [project.urls]
-Homepage = "https://github.com/zhanglabtools/SEAREG"
+Homepage = "https://github.com/zhanglabtools/SEAReg"
 Documentation = "https://seareg.readthedocs.io/en/latest/"
-Source = "https://github.com/zhanglabtools/SEAREG"
-Issues = "https://github.com/zhanglabtools/SEAREG/issues"
+Source = "https://github.com/zhanglabtools/SEAReg"
+Issues = "https://github.com/zhanglabtools/SEAReg/issues"
 
 [project.scripts]
 seareg = "seareg.cli:main"

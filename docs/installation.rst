@@ -1,6 +1,9 @@
 Installation
 ============
 
+The distribution name is ``SEAReg``. Use ``import seareg`` in Python and
+``seareg`` on the command line.
+
 Runtime
 -------
 
@@ -9,7 +12,7 @@ The default GPU build is PyTorch 2.2.0 with CUDA 12.1. The supplied Conda file
 selects the exact Python version; ``requirements.txt`` pins the scientific and
 notebook packages. The package accepts Python 3.10–3.12 for general installs.
 Windows users can run the workflow in a Linux environment under WSL2.
-SEAREG uses Linux ``renameat2`` for publishing completed
+SEAReg uses Linux ``renameat2`` for publishing completed
 output directories and POSIX file locks. Native Windows and macOS execution are
 not supported by this release.
 
@@ -26,8 +29,8 @@ Clone the repository:
 
 .. code-block:: bash
 
-   git clone https://github.com/zhanglabtools/SEAREG.git
-   cd SEAREG
+   git clone https://github.com/zhanglabtools/SEAReg.git
+   cd SEAReg
 
 Create and activate the default Python 3.10.22 environment with Conda:
 
@@ -82,7 +85,7 @@ Continue with the same shared requirements below.
 Install the tutorial stack and package
 --------------------------------------
 
-After selecting PyTorch, install the shared pins, then install SEAREG from this
+After selecting PyTorch, install the shared pins, then install SEAReg from this
 checkout without resolving or replacing those dependencies:
 
 .. code-block:: bash
@@ -107,7 +110,7 @@ Package-only installation
 -------------------------
 
 For Python/CLI use on your own data, use a separate Linux environment with
-Python 3.10–3.12. From the repository root, this CPU recipe installs SEAREG
+Python 3.10–3.12. From the repository root, this CPU recipe installs SEAReg
 and its analysis dependencies:
 
 .. code-block:: bash
@@ -139,7 +142,7 @@ Optional motif-scanning dependencies
 
 Generating a motif matrix from genomic peaks additionally requires R,
 bedtools and the R/Bioconductor packages listed in :doc:`motif_annotation`.
-Create the supplied R environment separately while keeping your SEAREG
+Create the supplied R environment separately while keeping your SEAReg
 Python environment active:
 
 .. code-block:: bash
@@ -224,14 +227,14 @@ counts, motif associations and network, starts an independent training job,
 then reads that job's final embeddings for analysis and plotting. Configure
 the device and inputs before running the cells in order.
 
-Use the Jupyter kernel belonging to the environment where SEAREG was installed.
+Use the Jupyter kernel belonging to the environment where SEAReg was installed.
 Register it explicitly when Jupyter also has kernels from other environments:
 
 .. code-block:: bash
 
-   python -m ipykernel install --user --name seareg --display-name "Python (SEAREG)"
+   python -m ipykernel install --user --name seareg --display-name "Python (SEAReg)"
 
-Select ``Python (SEAREG)`` in the notebook. The first cell accepts either the
+Select ``Python (SEAReg)`` in the notebook. The first cell accepts either the
 example paths or your own inputs and output base. For CPU training, set
 ``TRAINING_OPTIONS["device"] = "cpu"`` and
 ``EXECUTION_OPTIONS["physical_gpu"] = None`` there, and leave

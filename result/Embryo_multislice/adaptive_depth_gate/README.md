@@ -1,8 +1,8 @@
-# SEAREG adaptive_depth_gate: developing mouse brain
+# SEAReg adaptive_depth_gate: developing mouse brain
 
 This is the current result of Tutorial 6's complete native training and downstream analysis on four MISAR-seq sections. It contains 7,118 spots, including 81 Unknown tissue annotations, and 120,380 shared peaks. Tissue annotations support the reference maps and post-fit display colors; they are not training inputs.
 
-SEAREG 1.0.0 trains adaptive_depth_gate for 500 epochs with seed 1234, 64 dimensions, 10/10/20/20 section shards, 20 Adam updates and 80 section loss propagations per epoch. Sampling refreshes use 100/5, model gates refresh every 50 epochs, and rolling checkpoints use 10 epochs. Numbered result exports occur at epochs 300, 400 and 500. TRAINING_SUMMARY.json records the actual 10,000 updates, 40,000 propagations and 11 gate states.
+SEAReg 1.0.0 trains adaptive_depth_gate for 500 epochs with seed 1234, 64 dimensions, 10/10/20/20 section shards, 20 Adam updates and 80 section loss propagations per epoch. Sampling refreshes use 100/5, model gates refresh every 50 epochs, and rolling checkpoints use 10 epochs. Numbered result exports occur at epochs 300, 400 and 500. TRAINING_SUMMARY.json records the actual 10,000 updates, 40,000 propagations and 11 gate states.
 
 ## Files
 
@@ -15,7 +15,7 @@ SEAREG 1.0.0 trains adaptive_depth_gate for 500 epochs with seed 1234, 64 dimens
 - training_evidence/: the actual configuration, method, epoch diagnostics, final status, job request and original_training_manifest.json.
 - bundle_manifest.json: file hashes and original source mappings.
 
-The reference and SEAREG spatial maps use one square per native grid cell,
+The reference and SEAReg spatial maps use one square per native grid cell,
 following Fig. 6a. They were rendered from the saved coordinates, reference
 annotations and K16 domain labels.
 

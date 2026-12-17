@@ -60,7 +60,7 @@ user data does not need to be registered under one of these names.
    * - Tutorial
      - Original study
      - Study accession
-     - Modality used for SEAREG training
+     - Modality used for SEAReg training
    * - 1
      - Zhang et al., Nature (2023)
      - GSE205055

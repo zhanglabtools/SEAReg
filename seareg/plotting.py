@@ -224,7 +224,7 @@ def _umap_panel_axes(ax, title, aspect):
 
 
 
-def spot_umap(table, labels=None, title="SEAREG (spots)", ax=None, point_size=2, *, palette=None):
+def spot_umap(table, labels=None, title="SEAReg (spots)", ax=None, point_size=2, *, palette=None):
     """Plot all spot coordinates on the tutorial's 75 x 48.35 mm canvas.
 
     A supplied Axes keeps its original figure size and position. Use
@@ -357,7 +357,7 @@ def _draw_joint_annotations(ax, selected, text_expand, max_leader_mm, palette):
         ))
 
 
-def joint_umap(table, labels=None, title="SEAREG (spots + peaks + motifs)", ax=None,
+def joint_umap(table, labels=None, title="SEAReg (spots + peaks + motifs)", ax=None,
                point_size=5.2, *, peak_size=2.4, motif_size=4.2, annotations=None,
                text_expand=(1.05, 1.2), text_max_leader_mm=6, palette=None):
     """Layer all native joint coordinates as peaks, DNA features and spots.

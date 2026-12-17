@@ -1,4 +1,4 @@
-"""SEAREG LightGCN model and sampled BPR objectives."""
+"""SEAReg LightGCN model and sampled BPR objectives."""
 
 import math
 import torch
@@ -278,4 +278,5 @@ def clip_motif_rows(model, factor):
 
 
 # The public model name preserves the existing LightGCN implementation.
-SEAREG = LightGCN
+SEAReg = LightGCN
+SEAREG = SEAReg  # Backward compatibility for earlier imports.

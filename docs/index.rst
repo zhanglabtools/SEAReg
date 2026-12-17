@@ -32,8 +32,8 @@ regulatory features in single-section and multislice analyses.
 
       Build a workflow for your own inputs and manage training jobs.
 
-`Source code <https://github.com/zhanglabtools/SEAREG>`_ ·
-`Software citation <https://github.com/zhanglabtools/SEAREG/blob/main/CITATION.cff>`_
+`Source code <https://github.com/zhanglabtools/SEAReg>`_ ·
+`Software citation <https://github.com/zhanglabtools/SEAReg/blob/main/CITATION.cff>`_
 
 From tissue to regulatory features
 ----------------------------------
@@ -164,12 +164,12 @@ package distributions contain the software and scanner resources.
 Input and output paths can also point outside the repository.
 
 This documentation describes SEAReg |release|, the first public release.
-Use the `software citation metadata <https://github.com/zhanglabtools/SEAREG/blob/main/CITATION.cff>`_
+Use the `software citation metadata <https://github.com/zhanglabtools/SEAReg/blob/main/CITATION.cff>`_
 when citing the software and the original studies when using their data.
 Source code is available under the
-`MIT License <https://github.com/zhanglabtools/SEAREG/blob/main/LICENSE>`_; bundled
+`MIT License <https://github.com/zhanglabtools/SEAReg/blob/main/LICENSE>`_; bundled
 components retain the licenses listed in the
-`third-party notices <https://github.com/zhanglabtools/SEAREG/blob/main/seareg/THIRD_PARTY_NOTICES.md>`_.
+`third-party notices <https://github.com/zhanglabtools/SEAReg/blob/main/seareg/THIRD_PARTY_NOTICES.md>`_.
 
 .. toctree::
    :hidden:

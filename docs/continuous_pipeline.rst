@@ -370,7 +370,7 @@ completed annotation or network.
 
 To select another graph, load the annotation and call ``select_motif_edges``
 with a new output directory. To train again, load ``TrainingInputs`` and call
-``train_SEAREG`` with a new run directory. An explicit compatible checkpoint can
+``train_SEAReg`` with a new run directory. An explicit compatible checkpoint can
 be supplied as ``resume_from``. See :doc:`architecture` for checkpoint
 compatibility.
 

@@ -16,7 +16,7 @@ from .exports import infer_cpu,export_embeddings
 from .artifacts import validated_operation,stage_metadata
 
 
-def train_SEAREG(network, config, output, *, execution=None, resume_from=None):
+def train_SEAReg(network, config, output, *, execution=None, resume_from=None):
     """Train synchronously in an isolated worker and return a TrainingRun.
 
     Accept TrainingInputs or a compatible prepared network and a TrainConfig.
@@ -732,3 +732,7 @@ def _train(prepared, config, output, resume_from=None, *, execution=None):
         if progress is not None:
             progress.close()
     return output
+
+
+# Backward compatibility for existing training scripts.
+train_SEAREG = train_SEAReg

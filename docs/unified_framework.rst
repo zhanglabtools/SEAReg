@@ -1,7 +1,7 @@
 Method and training configuration
 =================================
 
-SEAREG connects tissue organization with chromatin regulatory features through
+SEAReg connects tissue organization with chromatin regulatory features through
 multi-relational heterogeneous graph representation learning. Spatial
 neighborhoods, spot–peak observations and optional peak–motif associations
 contribute to a shared representation of spots and genomic features.
@@ -40,7 +40,11 @@ For the E13 interface analysis (Fig. 3), subtract the equally weighted mean of
 the other 12 domain means from the target-domain mean spot–feature cosine.
 Rank motifs by this contrast and apply the same ranking to peaks detected in
 at least five target-domain spots. For each selected motif–peak pair, compute
-MPSS using all 2,187 spots before restricting the profile to D9 and D7.
+MPSS using all 2,187 spots before restricting the profile to the 226 spots
+in D9 and D7. The 21 spatial bins summarize 3,613 motif–peak pairs.
+Fig. 3f,g pairs EMX2–Peak1 with Sox9 and RFX2–Peak2 with Myt1l.
+For RFX2–Peak2, the correlation of the binned MPSS profile with Myt1l
+RNA is 0.953. The peak–gene correlation is 0.77 (Supplementary Fig. 4d,f).
 
 The P22 ATAC and H3K27ac sections are modeled independently before comparing
 their regional chromatin programs. In Fig. 4, the regional feature score is
@@ -50,6 +54,11 @@ each group. Candidate TF–element–target networks in the manuscript combine
 embedding profiles, sequence matches, H3K27ac support,
 downstream peak–gene links and TF/target RNA evidence. RNA contributes to these
 downstream analyses rather than the chromatin-model inputs.
+
+The two additional P22 sections in Supplementary Fig. 6 profile H3K4me3
+and H3K27me3 with paired RNA. Each section has ten domains. The promoter
+H3K4me3 and gene-body H3K27me3 comparisons use the Fig. 4g target sets.
+The corresponding measurements are in Source Data Fig. 4.
 
 The developmental study uses motif-free joint spot–peak representations, with
 shared peak identities and spatial neighborhoods confined to each section.

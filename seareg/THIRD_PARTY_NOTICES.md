@@ -2,20 +2,20 @@
 
 ## SIMBA peak–motif scanner
 
-SEAREG's `scanners/scan_for_kmers_motifs` adapts
+SEAReg's `scanners/scan_for_kmers_motifs` adapts
 [SIMBA's R scanner](https://github.com/pinellolab/simba/blob/7b25fd089873aba9580f9923f2e412d375de9a46/R_scripts/scan_for_kmers_motifs.R) by Huidong Chen (Pinello Lab).
-SEAREG uses JASPAR 2024 and adds motif score weighting and edge filtering.
+SEAReg uses JASPAR 2024 and adds motif score weighting and edge filtering.
 The SIMBA-derived portions retain the original copyright notice, conditions,
 and disclaimer in [`scanners/SIMBA_LICENSE`](scanners/SIMBA_LICENSE).
 The [upstream BSD 3-Clause license](https://github.com/pinellolab/simba/blob/7b25fd089873aba9580f9923f2e412d375de9a46/LICENSE) applies to those portions.
 
 ## NVIDIA CUDA Toolkit ptxas 11.8.89
 
-SEAREG includes NVIDIA Corporation's unmodified Linux x86_64 `ptxas` executable
+SEAReg includes NVIDIA Corporation's unmodified Linux x86_64 `ptxas` executable
 at `_compiler/cuda11/ptxas` for the optional CUDA 11 scoring path. This NVIDIA
 component is distributed under the separate NVIDIA CUDA Toolkit End User
 License Agreement, including its supplement and third-party notices. It is
-not covered by SEAREG's MIT license.
+not covered by SEAReg's MIT license.
 
 The complete terms supplied with NVIDIA's official CUDA 11.8 archive are
 included at [`_compiler/cuda11/LICENSE`](_compiler/cuda11/LICENSE).

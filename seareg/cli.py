@@ -8,7 +8,7 @@ from .pipeline import Workflow
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="SEAREG public workflow")
+    parser = argparse.ArgumentParser(description="SEAReg public workflow")
     source=parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--config',type=Path)
     source.add_argument('--atac',type=Path,help='spot-by-peak counts H5AD; no JSON required')
@@ -76,5 +76,5 @@ def main(argv=None):
         print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
         return 0
     except Exception as exc:
-        print(f"SEAREG: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"SEAReg: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1

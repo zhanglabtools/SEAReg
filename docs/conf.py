@@ -10,8 +10,8 @@ import tomllib
 sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
 project = "SEAReg"
-author = "SEAREG contributors"
-copyright = "2026, SEAREG contributors"
+author = "SEAReg contributors"
+copyright = "2026, SEAReg contributors"
 with (Path(__file__).resolve().parents[1] / "pyproject.toml").open("rb") as metadata:
     release = tomllib.load(metadata)["project"]["version"]
 version = ".".join(release.split(".")[:2])
@@ -27,7 +27,7 @@ if not source_revision:
     except (OSError, subprocess.CalledProcessError):
         source_revision = "main"
 extlinks = {
-    "source": (f"https://github.com/zhanglabtools/SEAREG/blob/{source_revision}/%s", "%s"),
+    "source": (f"https://github.com/zhanglabtools/SEAReg/blob/{source_revision}/%s", "%s"),
 }
 
 extensions = [
@@ -87,7 +87,7 @@ html_theme_options = {
         "color-brand-visited": "#63c7ca",
         "color-sidebar-background": "#181d20",
     },
-    "source_repository": "https://github.com/zhanglabtools/SEAREG/",
+    "source_repository": "https://github.com/zhanglabtools/SEAReg/",
     "source_branch": source_revision,
     "top_of_page_buttons": ["view"],
     "source_directory": "docs/",

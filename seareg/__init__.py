@@ -1,4 +1,4 @@
-"""SEAREG public API. Imports are lazy; execution is always explicit."""
+"""SEAReg public API. Imports are lazy; execution is always explicit."""
 
 from importlib import import_module
 
@@ -42,6 +42,7 @@ _EXPORTS = {'Workflow': ('pipeline', 'Workflow'),
  'multislice_training_config': ('defaults', 'multislice_training_config'),
  'training_profile': ('config', 'training_profile'),
  'AnalysisConfig': ('config', 'AnalysisConfig'),
+ 'SEAReg': ('model', 'SEAReg'),
  'SEAREG': ('model', 'SEAREG'),
  'LightGCN': ('model', 'LightGCN'),
  'PreparedData': ('data', 'PreparedData'),
@@ -65,6 +66,7 @@ _EXPORTS = {'Workflow': ('pipeline', 'Workflow'),
  'import_fimo_annotation': ('annotation', 'import_fimo_annotation'),
  'export_motif_graph': ('annotation', 'export_motif_graph'),
  'AnnotationResult': ('annotation', 'AnnotationResult'),
+ 'train_SEAReg': ('train', 'train_SEAReg'),
  'train_SEAREG': ('train', 'train_SEAREG'),
  'spatial_scores': ('analysis', 'spatial_scores'),
  'AnalysisResult': ('analysis', 'AnalysisResult'),

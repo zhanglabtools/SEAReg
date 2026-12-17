@@ -1,4 +1,4 @@
-"""SEAREG command-line entry point."""
+"""SEAReg command-line entry point."""
 
 from .cli import main
 
