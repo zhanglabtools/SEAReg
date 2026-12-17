@@ -9,7 +9,7 @@ import tomllib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
-project = "SEAREG"
+project = "SEAReg"
 author = "SEAREG contributors"
 copyright = "2026, SEAREG contributors"
 with (Path(__file__).resolve().parents[1] / "pyproject.toml").open("rb") as metadata:
@@ -70,7 +70,7 @@ nbsphinx_prolog = r"""
 """
 
 html_theme = "furo"
-html_title = "SEAREG"
+html_title = "SEAReg"
 html_static_path = ["_static"]
 html_css_files = ["seareg.css"]
 html_theme_options = {

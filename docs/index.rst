@@ -1,11 +1,11 @@
-SEAREG
+SEAReg
 ======
 
 .. rst-class:: seareg-lead
 
-   Dissecting spatially resolved chromatin regulation from spatial epigenomics data.
+   SEAReg decodes multi-scale chromatin regulation from spatial epigenomics data across diverse tissues, modalities and developmental stages
 
-SEAREG learns from chromatin counts, tissue coordinates and optional
+SEAReg learns from chromatin counts, tissue coordinates and optional
 transcription factor motif associations using a multi-relational heterogeneous
 graph. Its representations connect spatial tissue organization with genomic
 regulatory features in single-section and multislice analyses.
@@ -14,7 +14,7 @@ regulatory features in single-section and multislice analyses.
    :gutter: 2
    :class-container: seareg-entry-grid
 
-   .. grid-item-card:: Install SEAREG
+   .. grid-item-card:: Install SEAReg
       :link: installation
       :link-type: doc
 
@@ -39,12 +39,12 @@ From tissue to regulatory features
 ----------------------------------
 
 .. figure:: _static/figure1_homepage.png
-   :alt: SEAREG framework: spatial epigenomic data and motif associations form a heterogeneous graph for multi-relational LightGCN, node embeddings, spatial domains, signal imputation, TF activity inference and gene regulatory inference.
+   :alt: SEAReg framework: spatial epigenomic data and motif associations form a heterogeneous graph for multi-relational LightGCN, node embeddings, spatial domains, signal imputation, TF activity inference and gene regulatory inference.
    :align: center
    :width: 100%
    :figclass: seareg-method-figure
 
-   SEAREG connects spatial neighborhoods and chromatin features through a
+   SEAReg connects spatial neighborhoods and chromatin features through a
    shared representation. :download:`Download the figure (PNG) <_static/figure1_homepage.png>`.
 
 Spots and peaks are linked by chromatin counts; spatial edges connect tissue
@@ -163,7 +163,7 @@ package distributions contain the software and scanner resources.
 :doc:`data_access` lists sample identities, original studies and accessions.
 Input and output paths can also point outside the repository.
 
-This documentation describes SEAREG |release|, the first public release.
+This documentation describes SEAReg |release|, the first public release.
 Use the `software citation metadata <https://github.com/zhanglabtools/SEAREG/blob/main/CITATION.cff>`_
 when citing the software and the original studies when using their data.
 Source code is available under the

@@ -1,10 +1,10 @@
-# SEAREG
+# SEAReg
 
-**Dissecting spatially resolved chromatin regulation from spatial epigenomics data.**
+**SEAReg decodes multi-scale chromatin regulation from spatial epigenomics data across diverse tissues, modalities and developmental stages**
 
-SEAREG is a multi-relational heterogeneous graph representation learning framework that connects tissue organization with chromatin regulatory features. It learns shared representations of tissue spots and genomic peaks, incorporating transcription factor (TF) motif nodes in sequence-informed analyses.
+SEAReg is a multi-relational heterogeneous graph representation learning framework that connects tissue organization with chromatin regulatory features. It learns shared representations of tissue spots and genomic peaks, incorporating transcription factor (TF) motif nodes in sequence-informed analyses.
 
-![SEAREG framework: spatial epigenomic data and motif associations form a heterogeneous graph for multi-relational LightGCN, node embeddings, spatial domains, signal imputation, TF activity inference and gene regulatory inference](docs/_static/figure1_homepage.png)
+![SEAReg framework: spatial epigenomic data and motif associations form a heterogeneous graph for multi-relational LightGCN, node embeddings, spatial domains, signal imputation, TF activity inference and gene regulatory inference](docs/_static/figure1_homepage.png)
 
 ## From tissue domains to regulatory features
 
@@ -102,4 +102,4 @@ To reanalyze an existing export instead of training, set `RUN_MODE="provided"`, 
 
 The bundled datasets come from [Zhang et al. (2023)](https://doi.org/10.1038/s41586-023-05795-1), [Deng et al. (2022)](https://doi.org/10.1038/s41586-022-05094-1) and [Jiang et al. (2023)](https://doi.org/10.1038/s41592-023-01884-1). See [data sources](docs/data_access.rst) for sample identities and accessions. Citation metadata for the software is in [CITATION.cff](CITATION.cff).
 
-SEAREG source is distributed under the [MIT License](LICENSE). Bundled components retain their own licenses; see [third-party notices](seareg/THIRD_PARTY_NOTICES.md).
+SEAReg source is distributed under the [MIT License](LICENSE). Bundled components retain their own licenses; see [third-party notices](seareg/THIRD_PARTY_NOTICES.md).
